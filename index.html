@@ -239,6 +239,7 @@ const CONFIG = {
   growTotal: 0,
   mowTotal: 0,
   updated: "",
+  total: 0,       // optional overall total, including team and late donations
   closes: "2026-11-30T23:59:59+13:00"
 };
 
@@ -269,7 +270,7 @@ function renderScore(){
   }
   $("status").textContent = s;
   const when = CONFIG.updated ? new Date(CONFIG.updated).toLocaleString("en-NZ", {timeZone: "Pacific/Auckland", day: "numeric", month: "long", hour: "numeric", minute: "2-digit"}) : "";
-  $("updated").textContent = (when ? `Totals updated ${when}. ` : "") + `Raised together: ${fmt(sum)}.`;
+  $("updated").textContent = (when ? `Totals updated ${when}. ` : "") + (CONFIG.total ? `Total raised for Movember: ${fmt(CONFIG.total)}, including team and late donations.` : `Raised together: ${fmt(sum)}.`);
   $("tug").setAttribute("aria-label", `Grow the Mo ${fmt(g)}, Mow the Mo ${fmt(m)}`);
 }
 
@@ -300,6 +301,7 @@ async function loadTotals(){
     CONFIG.growTotal = Number(t.grow) || 0;
     CONFIG.mowTotal = Number(t.mow) || 0;
     CONFIG.updated = t.updated || "";
+    CONFIG.total = Number(t.total) || 0;
   } catch (e) { /* keep the last values shown */ }
   renderScore();
 }
